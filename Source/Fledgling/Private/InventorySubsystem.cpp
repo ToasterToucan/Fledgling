@@ -127,14 +127,14 @@ TArray<FCard> UInventorySubsystem::GetCardArrayOfWeapon(FInvItem weapon) {
 TArray<FCard> UInventorySubsystem::GetFullLoadout() {
 	TArray<FCard> result;
 
-	// For each equipped weapon, get its card array and append that to result.
-	for (FInvItem weapon : equipped_weapon) {
-		result.Append(GetCardArrayOfWeapon(weapon));
-	}
-
 	// For each equipped amber, get its card array and append that to result.
 	for (FInvItem amber : equipped_ambers) {
 		result.Append(GetCardArrayOfAmber(amber));
+	}
+
+	// For each equipped weapon, get its card array and append that to result.
+	for (FInvItem weapon : equipped_weapon) {
+		result.Append(GetCardArrayOfWeapon(weapon));
 	}
 
 	return result;
